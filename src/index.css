@@ -1,0 +1,282 @@
+/* src/index.css */
+
+/* --- Global and Layout --- */
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #ebeff9;
+  /* Light cream/parchment background */
+}
+
+.bangalore-press-calendar-container {
+  max-width: 95vw;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+.note {
+  text-align: center;
+  margin-bottom: 20px;
+  font-style: italic;
+  color: #666;
+}
+
+/* Calendar Grid */
+.calendar-months {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  /* 4 months per row */
+  gap: 15px;
+}
+
+.calendar-month {
+  padding: 5px;
+  border: 1px solid #d0d0d0;
+  background-color: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.calendar-month-name {
+  font-size: 1.2em;
+  font-weight: bold;
+  text-align: center;
+  color: #0070b8;
+  margin-bottom: 5px;
+}
+
+/* --- Day Cell Customization (The Core Aesthetic) --- */
+.calendar-day {
+  height: 55px;
+  position: relative;
+  padding: 2px 0;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1em;
+}
+
+/* Position the Gregorian day number at the top-left */
+.calendar-day span:first-child {
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  font-size: 1.1em;
+  color: #000;
+}
+
+/* Hide padding for days outside the month */
+.calendar-day.padding-day {
+  background-color: #f8f8f8 !important;
+  color: #aaa;
+}
+
+/* --- Injected Content Styling --- */
+.day-content-bpc {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  padding: 0 2px;
+}
+
+.tithi-label {
+  font-size: 0.65em;
+  color: #333;
+  /* Darker gray for Panchanga details */
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: normal;
+}
+
+.holiday-label {
+  font-size: 0.75em;
+  font-weight: bold;
+  color: #b00000;
+  /* Deep Red for holiday text */
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- Color Coding --- */
+.holiday-red {
+  background-color: #ffdddd !important;
+  /* Soft Red background for major holidays */
+}
+
+.holiday-green {
+  background-color: #ddffdd !important;
+  /* Soft Green background for auspicious days */
+}
+
+.calendar-day.weekend {
+  background-color: #eeeeee;
+}
+
+/* Single-month vertical layout */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 700px;
+  margin: 0 auto 12px;
+}
+
+.nav-btn {
+  background: #0072b800;
+  color: #333;
+  border: 0;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer
+}
+
+.month-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+  font-family: sans-serif;
+}
+
+.vertical-days-list {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px
+}
+
+.vertical-day-row {
+  display: flex;
+  border: 1px solid #e6e6e6;
+  padding: 8px;
+  border-radius: 4px;
+  background: #fff
+}
+
+.day-left {
+  width: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.gregorian {
+  font-weight: 600;
+  color: #666
+}
+
+.gday {
+  font-size: 1.2rem;
+  font-weight: 800
+}
+
+.day-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.panchanga {
+  display: flex;
+  flex-direction: column;
+  gap: 2px
+}
+
+.panchanga .tithi {
+  font-size: 0.9rem;
+  color: #333
+}
+
+.panchanga .holiday {
+  font-weight: 700;
+  color: #b00000
+}
+
+/* color classes preserved */
+.holiday-red {
+  background-color: #fff0f0 !important
+}
+
+.holiday-green {
+  background-color: #f0fff0 !important
+}
+
+/* Month table layout */
+.month-grid-wrapper {
+  max-width: 80vw;
+  margin: 0 auto
+}
+
+.month-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+.Sun{
+  color: #b00000;
+}
+.month-table td {
+  border-bottom: 2px solid #6d6d6d71;
+  padding: 6px;
+}
+
+
+.weekday-label {
+  width: 110px;
+  background: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  align-items: center ;
+  padding-left: 10px;
+  font-size: 1.8rem;
+}
+
+.month-cell {
+  width: calc((100%) / 6);
+}
+
+.cell-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+  align-items: center; /* Center content horizontally */
+  height: calc((70vh)/7);
+  gap: 6px ;
+}
+
+.cell-date {
+  font-weight: 800;
+  font-size: 1.8rem;
+}
+
+.cell-annot {
+  font-size: 0.5rem;
+  color: #b00000;
+  font-weight: 700
+}
+
+/* Responsive tweak */
+@media (max-width:800px) {
+  .weekday-label {
+    width: 80px
+  }
+
+  .month-table td {
+    height: 70px
+  }
+}
